@@ -117,8 +117,15 @@ fun GuideScreen() {
                         "Apple credentials and unlocks no watch data.",
                 )
                 GuideParagraph(
-                    "Any app that claims one-tap activation on Android is either " +
-                        "misleading you or asking you to install something unsafe. " +
+                    "One public root-only research project demonstrates parts of the " +
+                        "Apple protocol with Magisk on a rooted phone. It is experimental, " +
+                        "was tested on a single phone and watch model, and does not cover " +
+                        "Series 6. It is not a supported activation path and is not part " +
+                        "of WatchLink.",
+                )
+                GuideParagraph(
+                    "Any app that claims one-tap, root-free activation on Android is " +
+                        "either misleading you or asking you to install something unsafe. " +
                         "WatchLink does neither.",
                 )
             }

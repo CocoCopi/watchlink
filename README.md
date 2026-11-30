@@ -4,12 +4,15 @@
 
 [![Android CI](https://github.com/CocoCopi/watchlink/actions/workflows/android.yml/badge.svg)](https://github.com/CocoCopi/watchlink/actions/workflows/android.yml)
 
-> **Read this first.** No Android app can pair or activate an Apple Watch. watchOS
-> setup requires an iPhone and Apple's proprietary pairing and activation
-> services. WatchLink does not pretend otherwise. It gives you the part that is
-> technically possible from Android: discovery, advertisement decoding, GATT
-> inspection and a real BLE bond attempt — with an honest report of where Apple's
-> protocol takes over.
+> **Read this first.** watchOS pairing and activation require Apple's proprietary
+> handshake, certificates and activation servers, and Apple publishes no API for
+> them. A normal Android app cannot perform them. In 2026 one narrow, root-only
+> research project has demonstrated parts of the protocol on a single phone and
+> watch combination, but no supported or reliable activation path exists — and
+> none has been shown for Apple Watch Series 6. WatchLink does not pretend
+> otherwise. It gives you the part that is technically possible from Android:
+> discovery, advertisement decoding, GATT inspection and a real BLE bond attempt,
+> with an honest report of where Apple's protocol takes over.
 
 ## What it does
 
@@ -34,8 +37,14 @@
 
 A standard BLE bond is not watchOS pairing. Apple Watch expects a proprietary
 Apple handshake and validates activation with Apple's servers. That protocol has
-no public API. Any app claiming one-tap Apple Watch activation on Android is
-either misleading you or asking you to install something unsafe.
+no public API.
+
+A root-only research project, `LordixDemon/apple_watch_connector`, demonstrates
+parts of the Apple protocol using Magisk on a rooted phone. It is experimental,
+carries no license, and was tested only on a OnePlus 13 with an Apple Watch Ultra
+2 on watchOS 26.2. It is not a supported product, does not cover Series 6, and is
+not part of WatchLink. Any app claiming one-tap, root-free Apple Watch activation
+is either misleading you or asking you to install something unsafe.
 
 ## Install
 

@@ -304,7 +304,8 @@ private fun ActivationNotice() {
                 Text(
                     text = "This app can discover, decode and inspect a watch. " +
                         "Completing watchOS activation requires an iPhone and Apple's " +
-                        "servers; no Android app can do it.",
+                        "servers; a root-only research project is the sole exception, " +
+                        "and it does not support Series 6.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
