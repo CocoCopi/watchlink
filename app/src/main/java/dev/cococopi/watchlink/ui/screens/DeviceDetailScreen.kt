@@ -855,8 +855,8 @@ private fun LockedNotice() {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "watchOS pairing and activation are Apple-proprietary and require " +
-                "an iPhone. A GATT connection or BLE bond cannot enable them.",
+            text = "Apple watchOS services require Apple-proprietary credentials. " +
+                "A GATT connection or BLE bond does not provide them.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
         )

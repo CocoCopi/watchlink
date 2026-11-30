@@ -135,7 +135,7 @@ fun LogScreen(state: ScanUiState, onClearLogs: () -> Unit) {
         item {
             Spacer(Modifier.height(18.dp))
             Text(
-                text = "WatchLink has no INTERNET permission. Scan results, GATT data and " +
+                text = "BLE Inspector has no INTERNET permission. Scan results, GATT data and " +
                     "this log never leave the phone and are not written to disk.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),

@@ -1,79 +1,34 @@
-# WatchLink
+# BLE Inspector
 
-**Bluetooth LE inspector and pairing diagnostics for Apple Watch on Android.**
+**Bluetooth LE scanner and GATT inspector for Apple Watch on Android.**
 
 [![Android CI](https://github.com/CocoCopi/watchlink/actions/workflows/android.yml/badge.svg)](https://github.com/CocoCopi/watchlink/actions/workflows/android.yml)
 
-> **Read this first.** watchOS pairing and activation require Apple's proprietary
-> handshake, certificates and activation servers, and Apple publishes no API for
-> them. A normal Android app cannot perform them. In 2026 one narrow, root-only
-> research project has demonstrated parts of the protocol on a single phone and
-> watch combination, but no supported or reliable activation path exists — and
-> none has been shown for Apple Watch Series 6. WatchLink does not pretend
-> otherwise. It gives you the part that is technically possible from Android:
-> discovery, advertisement decoding, GATT inspection and a real BLE bond attempt,
-> with an honest report of where Apple's protocol takes over.
+BLE Inspector is an on-device diagnostic tool. It discovers nearby Bluetooth LE
+peripherals, highlights Apple manufacturer data, decodes Continuity message
+types, connects over GATT, reads exposed Device Information values, and reports
+the result of a standard Android BLE bond attempt. It has no network permission.
 
 ## What it does
 
 - Scans Bluetooth LE and highlights devices advertising Apple manufacturer data
   (company ID `0x004C`).
-- Decodes Apple Continuity message types, shows the payload as hex and labels
-  unknown types instead of guessing.
+- Decodes Apple Continuity message types and shows the raw payload as hex.
 - Displays the rotating private address, RSSI, advertised service UUIDs and the
   full raw advertisement.
-- Connects over GATT, enumerates every service and characteristic, and reads
-  standard Device Information values when the peripheral exposes them.
+- Connects over GATT, enumerates services and characteristics, and reads standard
+  Device Information values when exposed.
 - Sends a standard Android BLE bond request and reports whether Android obtained
   a bond.
 - Keeps a local session log with copy/clear controls.
 
-## What it does not do
+## Scope
 
-- It cannot complete watchOS pairing or activation.
-- It cannot install apps, mirror notifications, read health data or unlock an
-  activation lock.
+- This app reads Bluetooth LE advertisements and GATT data only.
+- It does not create Apple credentials or access watchOS services.
+- A standard Android BLE bond carries no Apple credentials and unlocks no watch
+  data.
 - It does not bypass ownership or security controls.
-
-A standard BLE bond is not watchOS pairing. Apple Watch expects a proprietary
-Apple handshake and validates activation with Apple's servers. That protocol has
-no public API.
-
-A root-only research project, `LordixDemon/apple_watch_connector`, demonstrates
-parts of the Apple protocol using Magisk on a rooted phone. It is experimental,
-carries no license, and was tested only on a OnePlus 13 with an Apple Watch Ultra
-2 on watchOS 26.2. It is not a supported product, does not cover Series 6, and is
-not part of WatchLink. Any app claiming one-tap, root-free Apple Watch activation
-is either misleading you or asking you to install something unsafe.
-
-## Experimental research path (not part of WatchLink)
-
-The in-app **Field guide → Research path: root + Magisk** section documents the
-only public project that has demonstrated parts of pairing and activation:
-`https://github.com/LordixDemon/apple_watch_connector`.
-
-- It requires a rooted phone with Magisk; the documented HAL accepts OnePlus
-  CPH2653 only.
-- Verification is limited to Apple Watch Ultra 2 (`Watch7,5`) on watchOS 26.2
-  (`23S303`). Series 6 is not covered.
-- It is experimental RC software with no license. It is not a supported
-  activation product, and WatchLink does not bundle, install or patch it.
-
-### Shizuku method (diagnostics only)
-
-Shizuku exposes shell/ADB-level APIs without root. It does **not** provide the
-`uid=0` Bluetooth HAL access the research bridge needs, and it cannot create
-Apple pairing keys or contact Apple activation servers. It will not activate a
-watch.
-
-1. Install Shizuku only from its official project.
-2. Enable Developer options and Wireless debugging, pair with the pairing code,
-   then start Shizuku from its notification.
-3. Use shell access only for local diagnostics such as `dumpsys bluetooth_manager`
-   and `logcat`. It does not change WatchLink's scan, GATT or bond results.
-
-If `su -c id` does not return `uid=0`, the documented Magisk path is unavailable;
-no Shizuku setting changes that.
 
 ## Install
 
@@ -86,9 +41,8 @@ no Shizuku setting changes that.
 adb install -r watchlink-debug.apk
 ```
 
-The debug APK is signed with the standard Android debug key. When release
-signing secrets are configured (see below), the artifact also contains a
-production-signed `watchlink-release.apk`.
+The debug APK is signed with the standard Android debug key. The artifact also
+contains a production-signed `watchlink-release.apk`.
 
 Requirements: Android 8.0 (API 26) or newer and Bluetooth LE hardware.
 
@@ -214,27 +168,27 @@ Manual BLE checklist:
 
 - Apple does not document Continuity payloads. Type labels follow the
   community-documented protocol; payload bytes are always shown raw.
-- Apple Watch usually refuses GATT access until it is paired with an iPhone, and
+- Apple Watch may refuse GATT access depending on its current setup state and
   may drop the link during discovery. GATT status 133 is a common Android stack
   failure and is reported as such.
 - Advertised names are often absent and can be spoofed. The **WATCH NAME** badge
   is a heuristic, not device attestation.
 - Private BLE addresses rotate. Do not treat an address as a stable identity.
-- A successful Android bond does not grant watchOS access.
+- A successful Android bond does not grant access to Apple services.
 
-Use WatchLink only on hardware you own or are authorised to service. Do not use
-it to bypass activation locks.
+Use BLE Inspector only on hardware you own or are authorised to service.
 
 ## Privacy
 
-WatchLink has no network permission, no analytics, no accounts and no on-disk
-storage. Scan results, GATT values and logs stay in memory and disappear when the
-process ends.
+BLE Inspector has no network permission, no analytics, no accounts and no
+on-disk storage. Scan results, GATT values and logs stay in memory and disappear
+when the process ends.
 
 ## Trademarks
 
-Apple Watch and watchOS are trademarks of Apple Inc. WatchLink is an independent
-diagnostic tool and is not affiliated with, endorsed by or sponsored by Apple.
+Apple Watch and watchOS are trademarks of Apple Inc. BLE Inspector is an
+independent diagnostic tool and is not affiliated with, endorsed by or sponsored
+by Apple.
 
 ## License
 

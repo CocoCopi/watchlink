@@ -65,7 +65,7 @@ object AppleAdvertisementParser {
     private fun summaryFor(type: Int): String = when (type) {
         0x02 -> "Location beacon. Usually unrelated to watch pairing."
         0x07, 0x16 -> "Pairing-style advertisement used by Apple accessories. " +
-            "It does not grant access to watchOS activation."
+            "It does not grant access to Apple services."
         0x0F -> "Continuity action advertisement used for nearby device handoff."
         0x10 -> "State beacon used by Apple Continuity. Its flag layout is undocumented, " +
             "so the raw payload is shown without interpretation."

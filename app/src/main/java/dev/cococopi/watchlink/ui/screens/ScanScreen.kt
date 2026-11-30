@@ -32,7 +32,6 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.icons.outlined.BluetoothDisabled
 import androidx.compose.material.icons.automirrored.outlined.BluetoothSearching
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -145,10 +144,6 @@ fun ScanScreen(
         }
 
         item {
-            ActivationNotice()
-        }
-
-        item {
             ReadinessCard(
                 environment = environment,
                 onOpenSettings = {
@@ -252,7 +247,7 @@ private fun ScanHeader() {
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "WatchLink",
+            text = "BLE Inspector",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )
@@ -275,42 +270,6 @@ private fun Hero() {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-@Composable
-private fun ActivationNotice() {
-    val warning = MaterialTheme.colorScheme.tertiary
-    Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = warning.copy(alpha = 0.10f),
-        border = BorderStroke(1.dp, warning.copy(alpha = 0.35f)),
-    ) {
-        Row(Modifier.padding(14.dp)) {
-            Icon(
-                imageVector = Icons.Filled.WarningAmber,
-                contentDescription = null,
-                tint = warning,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(Modifier.width(10.dp))
-            Column {
-                Text(
-                    text = "Activation is Apple-locked",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = warning,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = "This app can discover, decode and inspect a watch. " +
-                        "Completing watchOS activation requires an iPhone and Apple's " +
-                        "servers; a root-only research project is the sole exception, " +
-                        "and it does not support Series 6.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
     }
 }
 
@@ -473,7 +432,7 @@ private fun ScanControls(
             Spacer(Modifier.height(9.dp))
             Text(
                 text = if (environment.sdkInt >= Build.VERSION_CODES.S) {
-                    "Scanning never enables location access; WatchLink declares " +
+                    "Scanning never enables location access; the app declares " +
                         "neverForLocation for its BLE scan."
                 } else {
                     "Android 11 and lower treat BLE scan results as location data, " +
@@ -702,7 +661,7 @@ private fun ErrorBanner(message: String, onDismiss: () -> Unit) {
 private fun ScanFooter() {
     Text(
         text = "Apple Watch uses a rotating private Bluetooth address, so the same " +
-            "watch can appear with a different address on every scan. WatchLink does " +
+            "watch can appear with a different address on every scan. The app does " +
             "not upload or store scan data.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),

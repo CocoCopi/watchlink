@@ -51,7 +51,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         log(
-            "WatchLink ${BuildConfig.VERSION_NAME} started on Android " +
+            "BLE Inspector ${BuildConfig.VERSION_NAME} started on Android " +
                 "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
         )
     }
@@ -408,7 +408,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
                         it.copy(
                             bond = BondUiState(
                                 phase = BondPhase.BONDED,
-                                detail = "Android reports a BLE bond. watchOS activation is still not possible.",
+                                detail = "Android reports a standard BLE bond. No Apple credentials were exchanged.",
                             ),
                         )
                     }
