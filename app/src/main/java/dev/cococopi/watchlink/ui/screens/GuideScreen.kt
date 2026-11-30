@@ -1,5 +1,7 @@
 package dev.cococopi.watchlink.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -32,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.cococopi.watchlink.ui.components.Pill
@@ -62,7 +65,7 @@ fun GuideScreen() {
 
         item {
             Text(
-                text = "What Android can see — and what only Apple can unlock.",
+                text = "What Android can see — and what Apple's protocol gates.",
                 style = MaterialTheme.typography.headlineMedium,
             )
             Spacer(Modifier.height(8.dp))
@@ -127,6 +130,76 @@ fun GuideScreen() {
                     "Any app that claims one-tap, root-free activation on Android is " +
                         "either misleading you or asking you to install something unsafe. " +
                         "WatchLink does neither.",
+                )
+            }
+        }
+
+        item {
+            GuideSection(title = "Research path: root + Magisk", tag = "RESEARCH") {
+                GuideParagraph(
+                    "The only public project that has demonstrated parts of Apple Watch " +
+                        "pairing and activation on Android is Apple Watch Companion by " +
+                        "LordixDemon. It is independent experimental research. WatchLink " +
+                        "does not bundle, install, patch or endorse it.",
+                )
+                GuideBullet(
+                    "Requires a rooted phone with Magisk and a root Bluetooth HAL helper",
+                )
+                GuideBullet(
+                    "The documented HAL accepts OnePlus CPH2653 only, not general Android phones",
+                )
+                GuideBullet(
+                    "Verified on Apple Watch Ultra 2 (Watch7,5) with watchOS 26.2 (23S303)",
+                )
+                GuideBullet(
+                    "No Series 6 verification, no license and no supported reliability promise",
+                )
+                val context = LocalContext.current
+                Text(
+                    text = "github.com/LordixDemon/apple_watch_connector",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable {
+                        context.startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://github.com/LordixDemon/apple_watch_connector"),
+                            ),
+                        )
+                    },
+                )
+            }
+        }
+
+        item {
+            GuideSection(title = "Shizuku method: diagnostics only", tag = "NO ROOT") {
+                GuideParagraph(
+                    "Shizuku gives apps shell/ADB-level APIs without root. It does not " +
+                        "provide the uid=0 root Bluetooth HAL access that the research " +
+                        "bridge requires, and it cannot supply Apple pairing keys or " +
+                        "contact Apple activation servers. Enabling Shizuku will not " +
+                        "activate a watch.",
+                )
+                GuideStep(
+                    "1",
+                    "Install Shizuku only from its official project, then enable Developer " +
+                        "options and Wireless debugging on the phone.",
+                )
+                GuideStep(
+                    "2",
+                    "Pair the phone with the pairing code, start Shizuku from its " +
+                        "notification and grant access to the app that needs it.",
+                )
+                GuideStep(
+                    "3",
+                    "Use it only for local diagnostics such as checking Bluetooth state " +
+                        "and reading logs. It does not change WatchLink's scan, GATT or " +
+                        "bond results.",
+                )
+                GuideParagraph(
+                    "On a non-rooted phone, `su -c id` will not return uid=0. That means " +
+                        "the documented Magisk path is unavailable; no Shizuku setting " +
+                        "changes that.",
                 )
             }
         }

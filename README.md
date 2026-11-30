@@ -46,6 +46,35 @@ carries no license, and was tested only on a OnePlus 13 with an Apple Watch Ultr
 not part of WatchLink. Any app claiming one-tap, root-free Apple Watch activation
 is either misleading you or asking you to install something unsafe.
 
+## Experimental research path (not part of WatchLink)
+
+The in-app **Field guide → Research path: root + Magisk** section documents the
+only public project that has demonstrated parts of pairing and activation:
+`https://github.com/LordixDemon/apple_watch_connector`.
+
+- It requires a rooted phone with Magisk; the documented HAL accepts OnePlus
+  CPH2653 only.
+- Verification is limited to Apple Watch Ultra 2 (`Watch7,5`) on watchOS 26.2
+  (`23S303`). Series 6 is not covered.
+- It is experimental RC software with no license. It is not a supported
+  activation product, and WatchLink does not bundle, install or patch it.
+
+### Shizuku method (diagnostics only)
+
+Shizuku exposes shell/ADB-level APIs without root. It does **not** provide the
+`uid=0` Bluetooth HAL access the research bridge needs, and it cannot create
+Apple pairing keys or contact Apple activation servers. It will not activate a
+watch.
+
+1. Install Shizuku only from its official project.
+2. Enable Developer options and Wireless debugging, pair with the pairing code,
+   then start Shizuku from its notification.
+3. Use shell access only for local diagnostics such as `dumpsys bluetooth_manager`
+   and `logcat`. It does not change WatchLink's scan, GATT or bond results.
+
+If `su -c id` does not return `uid=0`, the documented Magisk path is unavailable;
+no Shizuku setting changes that.
+
 ## Install
 
 1. Open the repository's **Actions** tab and select the latest successful
